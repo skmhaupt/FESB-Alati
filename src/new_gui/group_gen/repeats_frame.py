@@ -1,7 +1,7 @@
 from new_gui.UI_elements.file_entry import FileEntryFrame
-from new_sort.setup.load_file import LoadRepeatsFile
-from scripts.error_logging import append_error_note
-from scripts.startup import loggers
+from utility.load_file import LoadRepeatsFile
+from utility.error_logging import append_error_note
+from utility.startup import loggers
 from typing import TYPE_CHECKING
 from os import path
 
@@ -32,7 +32,7 @@ class RepeatsFrame(ctk.CTkFrame):
             width=36,
             command=lambda: controller.ChangeFrame("participants")
         )
-        previous_btn.pack(side="left")
+        previous_btn.pack(side="left", padx=(30,0))
 
         row_frame = ctk.CTkFrame(self, fg_color="transparent")
         row_frame.grid(row=1, column=0, columnspan=3, padx=10, pady=(15,0), sticky="w")
@@ -46,7 +46,7 @@ class RepeatsFrame(ctk.CTkFrame):
             width=36,
             command=lambda: controller.ChangeFrame("define_groups")
         )
-        next_btn.pack(side="left", padx=0,pady=(0, 5))
+        next_btn.pack(side="left", padx=(30,0), pady=(0, 5))
 
         user_input_frame = UserInputFrame(self, height=100)
         user_input_frame.grid(row=2, column=0, padx=10, pady=(0, 10), sticky="we")

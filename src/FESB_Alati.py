@@ -1,6 +1,6 @@
 # from new_gui.app_frame import App
-from scripts.startup import setup_data_dir, setup_logger, loggers
-from scripts.error_logging import append_error_note
+from utility.startup import setup_data_dir, setup_logger, loggers
+from utility.error_logging import append_error_note
 from new_gui.app_frame import App
 
 import sys, logging

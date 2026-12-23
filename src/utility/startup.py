@@ -1,4 +1,4 @@
-from scripts.error_logging import append_error_note
+from utility.error_logging import append_error_note
 from new_sort import settings as sort_settings
 from new_gui import settings as gui_settings
 from pathlib import Path

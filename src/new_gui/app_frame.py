@@ -1,6 +1,6 @@
 from new_gui.main_menu.main_menu_frame import MainMenuFrame
 from new_gui.group_gen.group_gen_frame import GroupGenFrame
-from scripts.startup import init_settings, loggers
+from utility.startup import init_settings, loggers
 
 from tkinter import messagebox
 

@@ -3,7 +3,7 @@ from new_gui.group_gen.participants_frame import ParticipantsFrame
 from new_gui.group_gen.data_bar_frame import DataBarFrame
 from new_gui.group_gen.scraper_frame import ScraperFrame
 from new_gui.group_gen.repeats_frame import RepeatsFrame
-from scripts.startup import loggers
+from utility.startup import loggers
 from typing import TYPE_CHECKING
 from PIL import Image
 
@@ -66,6 +66,8 @@ class GroupGenFrame(ctk.CTkFrame):
         elif frame == "repeats":
             self.show_frame(RepeatsFrame)
         elif frame == "define_groups":
+            define_groups_frame: DefineGroupsFrame = self.frames[DefineGroupsFrame]
+            define_groups_frame.user_input_frame.UpdateNumOfStudentsLabel()
             self.show_frame(DefineGroupsFrame)
         elif frame == "scraper":
             self.show_frame(ScraperFrame)

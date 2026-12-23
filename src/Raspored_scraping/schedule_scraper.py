@@ -1,5 +1,5 @@
 from labgenpackage.classes import Student
-from scripts.startup import loggers
+from utility.startup import loggers
 from subprocess import PIPE, STDOUT
 from pathlib import Path
 

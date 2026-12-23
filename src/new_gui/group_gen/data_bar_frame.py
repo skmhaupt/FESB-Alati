@@ -1,4 +1,4 @@
-from scripts.startup import loggers
+from utility.startup import loggers
 from typing import TYPE_CHECKING
 
 import new_gui.settings as gui_settings

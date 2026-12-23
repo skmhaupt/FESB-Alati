@@ -1,10 +1,6 @@
-from new_sort.setup.load_file import LoadStudentsFile
-from scripts.error_logging import append_error_note
-from new_gui.util import BrowseAction
-from scripts.startup import loggers
+from utility.startup import loggers
 from typing import TYPE_CHECKING
 from tkinter import messagebox
-from os import path
 
 import new_gui.settings as gui_settings
 import customtkinter as ctk
@@ -38,8 +34,8 @@ class DefineGroupsFrame(ctk.CTkFrame):
         )
         previous_btn.pack(side="left")
 
-        user_input_frame = UserInputFrame(self, logger)
-        user_input_frame.grid(row=1, column=0, padx=10, pady=(0, 10), sticky="we")
+        self.user_input_frame = UserInputFrame(self, logger)
+        self.user_input_frame.grid(row=1, column=0, padx=10, pady=(0, 10), sticky="we")
 
         self.frames = {}
         
@@ -57,7 +53,7 @@ class DefineGroupsFrame(ctk.CTkFrame):
 
 
 class BlankFrame(ctk.CTkFrame):
-    def __init__(self, master, height, logger: logging.Logger):
+    def __init__(self, master, height):
         super().__init__(master, height=height)
 
 
@@ -100,56 +96,9 @@ class UserInputFrame(ctk.CTkFrame):
         self.controller = master
 
         # self.grid_columnconfigure(1, weight=1)
-        print(f"Total number of students:  {gui_settings.total_students_number}")
-        total_students_number_label = ctk.CTkLabel(self, text=f"Ukupan broj studenata: {gui_settings.total_students_number}")
-        total_students_number_label.grid(row=0, column=0, padx=10, pady=15, sticky="w")
+        self.total_students_number_label = ctk.CTkLabel(self, text=f"Ukupan broj studenata: {gui_settings.total_students_number}")
+        self.total_students_number_label.grid(row=0, column=0, padx=10, pady=15, sticky="w")
 
-        entry_row = ctk.CTkFrame(self, fg_color="transparent")
-        entry_row.grid(row=1, column=0, padx=10, pady=0, sticky="w")
+    def UpdateNumOfStudentsLabel(self):
+        self.total_students_number_label.configure(text=f"Ukupan broj studenata: {gui_settings.total_students_number}")
 
-        entry_label = ctk.CTkLabel(entry_row, text="Ulazna datoteka:")
-        entry_label.pack(side="left", padx=(0, 8))
-
-        self.csv_file_entry = ctk.CTkEntry(entry_row, width=300, placeholder_text=".csv datoteka")
-        self.csv_file_entry.configure(state="readonly")
-        self.csv_file_entry.pack(side="left", padx=(0, 8))
-
-        browse_button = ctk.CTkButton(entry_row,width=60 , text="Pretrazi", command=lambda:BrowseAction(("CSV Files", "*.csv"),self.csv_file_entry,logger))
-        browse_button.pack(side="left")
-
-        upload_button = ctk.CTkButton(self,width=125 , text="Ucitaj datoteku", command=self.UploadAction)
-        upload_button.grid(row=2, column=0, padx=10, pady=15)
-
-
-    def UploadAction(self):
-        logger = logging.getLogger("my_app.group_gen.participants")
-
-        try:
-            input_csv_file = self.csv_file_entry.get()
-            if input_csv_file.endswith(".csv"):
-                logger.info(f"File to upload: {input_csv_file}")
-            elif(input_csv_file==""):
-                logger.warning("No .csv file selected befor uploading.")
-                raise ValueError("Nije zadana .csv datoteka.")
-                return
-            else:
-                logger.warning("Input file is not a .csv file.")
-                raise ValueError("Zadana neispravna datoteka.")
-                return
-        except ValueError as e:
-            logger.warning("No .csv file selected befor uploading.")
-            messagebox.showerror("Greska u unosu.", str(e))
-            return
-
-        try:
-            new_path, total_students_number = LoadStudentsFile(new_file=input_csv_file)
-            gui_settings.csv_file = new_path
-            gui_settings.total_students_number = total_students_number
-            self.controller.frames[RecapFrame].csv_file_name_label.configure(text=f"Ucitana datoteka: {path.basename(new_path)}")
-            self.controller.frames[RecapFrame].total_students_number_label.configure(text=f"Broj studenta: {total_students_number}")
-            self.controller.show_frame(RecapFrame)
-
-        except Exception as e:
-            append_error_note(e, "ParticipantsFrame.UploadAction()")
-            logger.exception(f"Error: {e}. Partial Traceback")
-            raise

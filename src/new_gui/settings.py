@@ -2,7 +2,6 @@
 from customtkinter import BooleanVar
 
 def init():
-    global btn_style, primary_btn, secondary_btn, accent_btn
     # app data
     global cours_name, cours_number, acad_year, default_data_json
 
@@ -15,48 +14,6 @@ def init():
     # # table gen data
     # global ex_num, attendance, num_of_needed_passes, custom_ex_labels, max_test_points, min_average_required, student_coordinats
     # global exempting_students, using_custom_exlabels, attendance_only, using_with_points, no_eval_ex0, using_lab0, not_using_failed_points  # BooleanVar
-
-    # ---------------------------------------------------------------------
-    # gui element styles
-    btn_style = {
-        "font": ("Roboto", 15, "bold"),
-        "fg_color": "#2B5B84",
-        "hover_color": "#1E415E",
-        "corner_radius": 8,
-        "height": 40
-    }
-
-    primary_btn = {
-        "font": ("Roboto", 14, "bold"),
-        "fg_color": "#2563EB",
-        "hover_color": "#1D4ED8",
-        "text_color": "#F8FAFC",
-        "border_width": 1,
-        "border_color": "#3B82F6",
-        "corner_radius": 8,
-        "height": 38,
-    }
-
-    secondary_btn = {
-        "font": ("Roboto", 14),
-        "fg_color": "transparent",
-        "hover_color": ("#DCE4EE", "#232B38"),  # (light mode, dark mode)
-        "text_color": ("#1E293B", "#CBD5E1"),
-        "border_width": 1,
-        "border_color": ("#94A3B8", "#3E4C63"),
-        "corner_radius": 8,
-        "height": 38,
-    }
-
-    accent_btn = {
-        "font": ("Roboto", 14, "bold"),
-        "fg_color": "#0D9488",
-        "hover_color": "#0F766E",
-        "text_color": "#F0FDFA",
-        "corner_radius": 8,
-        "height": 38,
-    }
-
 
     # ---------------------------------------------------------------------
     # app data

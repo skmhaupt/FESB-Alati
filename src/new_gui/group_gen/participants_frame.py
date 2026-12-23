@@ -1,7 +1,7 @@
 from new_gui.UI_elements.file_entry import FileEntryFrame
-from new_sort.setup.load_file import LoadStudentsFile
-from scripts.error_logging import append_error_note
-from scripts.startup import loggers
+from utility.load_file import LoadStudentsFile
+from utility.error_logging import append_error_note
+from utility.startup import loggers
 from typing import TYPE_CHECKING
 from os import path
 

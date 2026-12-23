@@ -1,5 +1,5 @@
-from scripts.error_logging import append_error_note
-from scripts.startup import loggers
+from utility.error_logging import append_error_note
+from utility.startup import loggers
 
 import new_gui.settings as gui_settings
 import customtkinter as ctk
